@@ -17,7 +17,7 @@ class ToolError(ValueError):
     
 @dataclass
 class ToolResult:
-    text : str
+    title : str
     figure : Figure | None = None
     facts : dict | None = field(default_factory=dict)
     

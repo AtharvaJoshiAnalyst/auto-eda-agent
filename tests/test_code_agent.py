@@ -90,3 +90,12 @@ def test_line_breaks_sent_as_text_are_repaired(df, profile):
     llm = ScriptedLLM([code(escaped)])
     answer = answer_question("Half the revenue?", df, profile, llm)
     assert answer.ok and answer.attempts == 1 and answer.result.value == 875
+    
+def test_groupby_without_reset_index_gets_a_hint_and_is_fixed(df, profile):
+    # the mistake from 4 December: after groupby, 'region' is the index, not a column
+    broken = "avg = df.groupby('region')['revenue'].mean()\nresult = px.bar(avg, x='region', y='revenue')"
+    fixed = "avg = df.groupby('region')['revenue'].mean().reset_index()\nresult = px.bar(avg, x='region', y='revenue')"
+    llm = ScriptedLLM([code(broken), code(fixed)])
+    answer = answer_question("Average revenue by region as a chart", df, profile, llm)
+    assert answer.ok and answer.attempts == 2 and answer.result.kind == "figure"
+    assert "reset_index" in llm.prompts[1]["hint"]

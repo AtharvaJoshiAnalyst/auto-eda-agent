@@ -33,8 +33,11 @@ Rules:
 - Store the answer in a variable called `result`: a DataFrame, a Series, a single number,
 or a plotly figure (use a figure when a chart answers the question better).
 - Use only the columns listed. Their exact names matter.
--- For averages, totals or counts by group, calculate them first (e.g. df.groupby(...).mean())
-and chart the result. Never chart raw rows when the question asks for a summary.
+- For averages, totals or counts by group, calculate them first and chart the result.
+-  After groupby, always call .reset_index() so the group becomes a normal column again:
+    summary = df.groupby('region')['revenue'].mean().reset_index()
+    result = px.bar(summary, x='region', y='revenue')
+    Never chart raw rows when the question asks for a summary.
 - Do not read or write files, use the network, or import anything other than pandas, numpy,
 plotly, math, statistics or datetime.
 - Do not call fig.show(), and do not use try/except or names starting with an underscore.
@@ -89,11 +92,24 @@ def clean_code(code: str) -> str:
         code = code.replace("\\n", "\n")
     return code.strip()
 
+ERROR_HINTS = {
+    "is not the name of a column": "After groupby(...), add .reset_index() so the grouped column "
+                                "becomes a normal column before charting.",
+    "KeyError": "Use the exact column names from the list, including capital letters.",
+    "not allowed": "Rewrite the code without that feature; only pandas, numpy and plotly are available.",
+}
+
+def error_hint(error: str) -> str:
+    """A plain-English tip for errors we have seen before, to help the LLM fix its own code."""
+    return next((tip for pattern, tip in ERROR_HINTS.items() if pattern in error), "")
+
 def build_user_message(state: AgentState) -> str:
     message = {"question": state["question"], "columns": state["columns"]}
     if state["error"]:
         message["previous_code"] = state["code"]
         message["previous_error"] = state["error"]
+        if hint := error_hint(state["error"]):
+            message["hint"] = hint
         message["instruction"] = "The previous code failed. Fix it and return the full corrected code."
     return json.dumps(message, indent=1)
 

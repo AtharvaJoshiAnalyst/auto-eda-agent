@@ -22,7 +22,7 @@ class LoadedFile:
     tables: list[pd.DataFrame] = field(default_factory=list)
     text: str = ""
     warnings: list[str] = field(default_factory=list)
-    
+    sections: list[tuple[str, str]] = field(default_factory=list)
     
 class UnsupportedFileError(ValueError):
     """ Raised when the file type is not supported. """
@@ -85,15 +85,18 @@ def _load_pdf(data: bytes) -> LoadedFile:
                     tables.append(df)
                 
     text = "\n".join(text_parts)
+    sections = [(f"page {n}", t) for n, t in enumerate(text_parts, start=1) if t.strip()]
     warnings = []
     if not text and not tables:
         warnings.append("No text found. This may be a scanned PDF, which needs OCR (not supported in v1).")
-    return LoadedFile(name="", file_type="pdf", tables=tables, text=text, warnings=warnings)
-        
+    return LoadedFile(name="", file_type="pdf", tables=tables, text=text, warnings=warnings,
+                    sections=sections)   
 
 def _load_docx(data: bytes) -> LoadedFile:
     doc = Document(io.BytesIO(data))
-    text = "\n".join(p.text for p in doc.paragraphs if p.text.strip())
+    paragraphs = [p.text for p in doc.paragraphs if p.text.strip()]
+    text = "\n".join(paragraphs)
+    sections = [(f"paragraph {n}", t) for n, t in enumerate(paragraphs, start=1)]
     tables = []
     for i, table in enumerate(doc.tables, start=1):
         rows = [[cell.text.strip() for cell in row.cells] for row in table.rows]
@@ -102,8 +105,7 @@ def _load_docx(data: bytes) -> LoadedFile:
             df.attrs["source"] = f"Table {i}"
             tables.append(df)
             
-    return LoadedFile(name="", file_type="docx", tables=tables, text=text)
-
+        return LoadedFile(name="", file_type="docx", tables=tables, text=text, sections=sections)
 #----------------- helper functions -----------------
 
 def _rows_to_dataframe(rows: list[list]) -> pd.DataFrame | None:
