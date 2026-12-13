@@ -123,7 +123,7 @@ def show_analysis(df: pd.DataFrame, profile: dict) -> tuple[list, list]:
                 continue
             results.append(result)
             charts.append((step.reason, result))
-            st.plotly_chart(result.figure, use_container_width=True)
+            st.plotly_chart(result.figure, use_container_width="stretch")
             st.caption(f"**Why:** {step.reason}")
             with st.expander("Key numbers"):
                 st.json(result.facts)
@@ -161,7 +161,7 @@ MAX_QUESTIONS_PER_SESSION = 20  # protects the free LLM quota on the public app
 
 def show_result(result) -> None:
     if result.kind == "figure":
-        st.plotly_chart(result.value, use_container_width=True)
+        st.plotly_chart(result.value, use_container_width="stretch")
     elif result.kind == "table":
         st.dataframe(result.value)
     else:
