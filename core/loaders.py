@@ -99,13 +99,13 @@ def _load_docx(data: bytes) -> LoadedFile:
     sections = [(f"paragraph {n}", t) for n, t in enumerate(paragraphs, start=1)]
     tables = []
     for i, table in enumerate(doc.tables, start=1):
-        rows = [[cell.text.strip() for cell in row.cells] for row in table.rows]
-        df = _rows_to_dataframe(rows)
+        raw = [[cell.text for cell in row.cells] for row in table.rows]
+        df = _rows_to_dataframe(raw)
         if df is not None:
-            df.attrs["source"] = f"Table {i}"
+            df.attrs["source"] = f"table {i}"
             tables.append(df)
-            
-        return LoadedFile(name="", file_type="docx", tables=tables, text=text, sections=sections)
+    return LoadedFile(name="", file_type="docx", tables=tables, text=text, sections=sections)
+
 #----------------- helper functions -----------------
 
 def _rows_to_dataframe(rows: list[list]) -> pd.DataFrame | None:

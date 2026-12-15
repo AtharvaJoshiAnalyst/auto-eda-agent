@@ -3,3 +3,5 @@ __pycache__/
 .env
 .DS_Store
 data/uploads/
+# offline evaluation runs are repeated in CI; LLM runs are kept as a record
+evaluation/results/*_offline.json

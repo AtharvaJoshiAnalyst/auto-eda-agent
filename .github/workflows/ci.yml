@@ -36,3 +36,6 @@ jobs:
 
       - name: Run the tests
         run: uv run pytest -q
+
+      - name: Offline evaluation (quality gate)
+        run: uv run python -m evaluation.run
