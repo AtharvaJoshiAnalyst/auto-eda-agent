@@ -1,0 +1,465 @@
+{
+ "date": "2026-12-15T20:27:21",
+ "mode": "llm",
+ "model": "groq/openai/gpt-oss-20b",
+ "metrics": {
+  "planner": {
+   "runs": [
+    {
+     "file": "sales.csv",
+     "source": "llm",
+     "steps": 6,
+     "rejected": 0,
+     "seconds": 1.1
+    },
+    {
+     "file": "reviews_small.csv",
+     "source": "llm",
+     "steps": 6,
+     "rejected": 0,
+     "seconds": 0.9
+    },
+    {
+     "file": "employees.xlsx",
+     "source": "llm",
+     "steps": 6,
+     "rejected": 0,
+     "seconds": 0.8
+    },
+    {
+     "file": "employees.xlsx",
+     "source": "llm",
+     "steps": 6,
+     "rejected": 0,
+     "seconds": 0.6
+    },
+    {
+     "file": "report.pdf",
+     "source": "llm",
+     "steps": 6,
+     "rejected": 0,
+     "seconds": 0.7
+    }
+   ],
+   "rejection_rate": 0.0
+  },
+  "insights": {
+   "verified": 5,
+   "unverifiable": 0,
+   "flagged": 0
+  },
+  "code_agent": [
+   {
+    "question": "Which product earned the most revenue in the North region?",
+    "ran": true,
+    "correct": true,
+    "attempts": 1,
+    "reviewer_flags": 0,
+    "seconds": 2.2
+   },
+   {
+    "question": "What is the total revenue?",
+    "ran": true,
+    "correct": true,
+    "attempts": 1,
+    "reviewer_flags": 0,
+    "seconds": 15.1
+   },
+   {
+    "question": "How many orders are there in each region?",
+    "ran": true,
+    "correct": false,
+    "attempts": 1,
+    "reviewer_flags": 0,
+    "seconds": 5.1
+   },
+   {
+    "question": "Show average discount by region as a bar chart",
+    "ran": true,
+    "correct": true,
+    "attempts": 1,
+    "reviewer_flags": 0,
+    "seconds": 4.9
+   },
+   {
+    "question": "For each region, what share of revenue comes from laptops, as a percentage?",
+    "ran": true,
+    "correct": true,
+    "attempts": 1,
+    "reviewer_flags": 0,
+    "seconds": 1.2
+   }
+  ]
+ },
+ "summary": {
+  "files": "32/32",
+  "retrieval": "5/5",
+  "reviewer": "6/6",
+  "planner": "5/5",
+  "insights": "1/1",
+  "code": "4/5",
+  "documents": "6/6"
+ },
+ "checks": [
+  {
+   "area": "files",
+   "check": "sales.csv: route is tabular",
+   "ok": true,
+   "detail": "got tabular"
+  },
+  {
+   "area": "files",
+   "check": "sales.csv: 1 table(s)",
+   "ok": true,
+   "detail": "got 1"
+  },
+  {
+   "area": "files",
+   "check": "sales.csv: warns \"'order_id' counts up by 1\"",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "files",
+   "check": "sales.csv: warns \"'currency' has a single constant\"",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "files",
+   "check": "sales.csv: warns \"2 duplicate rows\"",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "files",
+   "check": "sales.csv: table 1 fallback plan runs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "files",
+   "check": "reviews_small.csv: route is tabular",
+   "ok": true,
+   "detail": "got tabular"
+  },
+  {
+   "area": "files",
+   "check": "reviews_small.csv: 1 table(s)",
+   "ok": true,
+   "detail": "got 1"
+  },
+  {
+   "area": "files",
+   "check": "reviews_small.csv: warns \"'Unnamed: 0' counts up by 1\"",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "files",
+   "check": "reviews_small.csv: table 1 fallback plan runs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "files",
+   "check": "european.csv: route is tabular",
+   "ok": true,
+   "detail": "got tabular"
+  },
+  {
+   "area": "files",
+   "check": "european.csv: 1 table(s)",
+   "ok": true,
+   "detail": "got 1"
+  },
+  {
+   "area": "files",
+   "check": "european.csv: decodes \"Z\u00fcrich\"",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "files",
+   "check": "european.csv: table 1 fallback plan runs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "files",
+   "check": "employees.xlsx: route is tabular",
+   "ok": true,
+   "detail": "got tabular"
+  },
+  {
+   "area": "files",
+   "check": "employees.xlsx: 2 table(s)",
+   "ok": true,
+   "detail": "got 2"
+  },
+  {
+   "area": "files",
+   "check": "employees.xlsx: loader warns \"Sheet 'notes' is empty\"",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "files",
+   "check": "employees.xlsx: table 1 fallback plan runs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "files",
+   "check": "employees.xlsx: table 2 fallback plan runs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "files",
+   "check": "report.pdf: route is both",
+   "ok": true,
+   "detail": "got both"
+  },
+  {
+   "area": "files",
+   "check": "report.pdf: 1 table(s)",
+   "ok": true,
+   "detail": "got 1"
+  },
+  {
+   "area": "files",
+   "check": "report.pdf: table 1 fallback plan runs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "files",
+   "check": "report.docx: route is both",
+   "ok": true,
+   "detail": "got both"
+  },
+  {
+   "area": "files",
+   "check": "report.docx: 1 table(s)",
+   "ok": true,
+   "detail": "got 1"
+  },
+  {
+   "area": "files",
+   "check": "report.docx: table 1 fallback plan runs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "files",
+   "check": "policy.pdf: route is text",
+   "ok": true,
+   "detail": "got text"
+  },
+  {
+   "area": "files",
+   "check": "policy.pdf: 0 table(s)",
+   "ok": true,
+   "detail": "got 0"
+  },
+  {
+   "area": "files",
+   "check": "policy.docx: route is text",
+   "ok": true,
+   "detail": "got text"
+  },
+  {
+   "area": "files",
+   "check": "policy.docx: 0 table(s)",
+   "ok": true,
+   "detail": "got 0"
+  },
+  {
+   "area": "files",
+   "check": "handbook.pdf: route is text",
+   "ok": true,
+   "detail": "got text"
+  },
+  {
+   "area": "files",
+   "check": "handbook.pdf: 0 table(s)",
+   "ok": true,
+   "detail": "got 0"
+  },
+  {
+   "area": "files",
+   "check": "notes.txt: rejected",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "retrieval",
+   "check": "\"How much can I spend on a hotel in London?\" -> page 2",
+   "ok": true,
+   "detail": "got page 2"
+  },
+  {
+   "area": "retrieval",
+   "check": "\"Who do I report a data breach to?\" -> page 3",
+   "ok": true,
+   "detail": "got page 3"
+  },
+  {
+   "area": "retrieval",
+   "check": "\"How many unused leave days can I carry over?\" -> page 1",
+   "ok": true,
+   "detail": "got page 1"
+  },
+  {
+   "area": "retrieval",
+   "check": "\"What is the yearly learning budget?\" -> page 5",
+   "ok": true,
+   "detail": "got page 5"
+  },
+  {
+   "area": "retrieval",
+   "check": "\"How many days a week can I work remotely?\" -> page 4",
+   "ok": true,
+   "detail": "got page 4"
+  },
+  {
+   "area": "reviewer",
+   "check": "verified: \"South has the highest median at 8.0 units.\"",
+   "ok": true,
+   "detail": "got verified"
+  },
+  {
+   "area": "reviewer",
+   "check": "flagged: \"The East region has the highest median number of u\"",
+   "ok": true,
+   "detail": "got flagged"
+  },
+  {
+   "area": "reviewer",
+   "check": "flagged: \"The 'revenue' column has a peak period in February\"",
+   "ok": true,
+   "detail": "got flagged"
+  },
+  {
+   "area": "reviewer",
+   "check": "verified: \"North is the most common region with 23 orders.\"",
+   "ok": true,
+   "detail": "got verified"
+  },
+  {
+   "area": "reviewer",
+   "check": "flagged: \"Units have a mean of 14.1.\"",
+   "ok": true,
+   "detail": "got flagged"
+  },
+  {
+   "area": "reviewer",
+   "check": "unverifiable: \"Unit price is strongly correlated with revenue.\"",
+   "ok": true,
+   "detail": "got unverifiable"
+  },
+  {
+   "area": "planner",
+   "check": "sales.csv: AI plan used (not fallback)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "planner",
+   "check": "reviews_small.csv: AI plan used (not fallback)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "planner",
+   "check": "employees.xlsx: AI plan used (not fallback)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "planner",
+   "check": "employees.xlsx: AI plan used (not fallback)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "planner",
+   "check": "report.pdf: AI plan used (not fallback)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "insights",
+   "check": "5 insights written",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "code",
+   "check": "correct: \"Which product earned the most revenue in the North regi\"",
+   "ok": true,
+   "detail": "ran=True, attempts=1, reviewer flags=0"
+  },
+  {
+   "area": "code",
+   "check": "correct: \"What is the total revenue?\"",
+   "ok": true,
+   "detail": "ran=True, attempts=1, reviewer flags=0"
+  },
+  {
+   "area": "code",
+   "check": "correct: \"How many orders are there in each region?\"",
+   "ok": false,
+   "detail": "ran=True, attempts=1, reviewer flags=0"
+  },
+  {
+   "area": "code",
+   "check": "correct: \"Show average discount by region as a bar chart\"",
+   "ok": true,
+   "detail": "ran=True, attempts=1, reviewer flags=0"
+  },
+  {
+   "area": "code",
+   "check": "correct: \"For each region, what share of revenue comes from lapto\"",
+   "ok": true,
+   "detail": "ran=True, attempts=1, reviewer flags=0"
+  },
+  {
+   "area": "documents",
+   "check": "answers + cites: \"How much can I spend on a hotel in London?\"",
+   "ok": true,
+   "detail": "found=True, cited=['page 2']"
+  },
+  {
+   "area": "documents",
+   "check": "answers + cites: \"Who do I report a data breach to?\"",
+   "ok": true,
+   "detail": "found=True, cited=['page 3']"
+  },
+  {
+   "area": "documents",
+   "check": "answers + cites: \"How many unused leave days can I carry over?\"",
+   "ok": true,
+   "detail": "found=True, cited=['page 1']"
+  },
+  {
+   "area": "documents",
+   "check": "answers + cites: \"What is the yearly learning budget?\"",
+   "ok": true,
+   "detail": "found=True, cited=['page 5']"
+  },
+  {
+   "area": "documents",
+   "check": "answers + cites: \"How many days a week can I work remotely?\"",
+   "ok": true,
+   "detail": "found=True, cited=['page 4']"
+  },
+  {
+   "area": "documents",
+   "check": "admits not found: \"What is the CEO's salary?\"",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

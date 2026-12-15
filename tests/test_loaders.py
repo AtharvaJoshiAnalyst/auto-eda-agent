@@ -1,7 +1,11 @@
-import pandas as pd
-import pytest
 
-from core.loaders import UnsupportedFileError, load_file
+import io  # 1. Python's own standard library
+
+import pandas as pd  # 2. installed third-party packages (alphabetical)
+import pytest
+from docx import Document
+
+from core.loaders import UnsupportedFileError, load_file  # 3. this project's own code
 
 
 def test_csv_loads_one_table(csv_bytes):
@@ -43,3 +47,24 @@ def test_text_dates_become_datetime():
     assert pd.api.types.is_datetime64_any_dtype(df["order_date"])
     assert not pd.api.types.is_datetime64_any_dtype(df["city"])
     
+def test_docx_without_tables_still_loads():
+    # regression: the return was indented inside the table loop, so a Word file with no tables
+    # returned None (found by the evaluation on samples/policy.docx)
+    doc = Document()
+    doc.add_paragraph("Only text here, no tables at all.")
+    buf = io.BytesIO()
+    doc.save(buf)
+    loaded = load_file("notes.docx", buf.getvalue())
+    assert loaded is not None and loaded.tables == [] and "Only text" in loaded.text
+
+
+def test_docx_with_two_tables_keeps_both():
+    doc = Document()
+    for _ in range(2):
+        t = doc.add_table(rows=2, cols=2)
+        for r, row in enumerate([["Region", "Sales"], ["North", "10"]]):
+            for c, value in enumerate(row):
+                t.cell(r, c).text = value
+    buf = io.BytesIO()
+    doc.save(buf)
+    assert len(load_file("two.docx", buf.getvalue()).tables) == 2
