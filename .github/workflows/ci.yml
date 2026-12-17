@@ -24,7 +24,7 @@ jobs:
         uses: actions/checkout@v6
 
       - name: Install uv (with a dependency cache)
-        uses: astral-sh/setup-uv@v6
+        uses: astral-sh/setup-uv@v7
         with:
           enable-cache: true
 
@@ -39,3 +39,33 @@ jobs:
 
       - name: Offline evaluation (quality gate)
         run: uv run python -m evaluation.run
+
+  deploy:
+    name: Deploy to Hugging Face
+    needs: test                                  # only runs if lint, tests and evaluation passed
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: production
+      url: https://huggingface.co/spaces/Atharva1999/auto-eda-agent
+    concurrency:                                 # never run two deployments at once
+      group: deploy-production
+      cancel-in-progress: false
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v6
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --frozen
+
+      - name: Upload the app to the Space
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}      # stored in GitHub, never in the code
+          HF_SPACE: Atharva1999/auto-eda-agent
+        run: uv run python scripts/deploy_space.py
