@@ -34,3 +34,15 @@ def test_everything_the_dockerfile_copies_is_deployed():
 def test_readme_keeps_the_space_configuration():
     readme = (ROOT / "README.md").read_text()
     assert re.search(r"^---\s*$.*^sdk: docker$.*^app_port: 7860$.*^---\s*$", readme, re.MULTILINE | re.DOTALL)
+
+
+def test_container_does_not_run_as_root():
+    """The last USER line in the Dockerfile must name an unprivileged user."""
+    lines = Path("Dockerfile").read_text().splitlines()
+    users = [line.split()[1] for line in lines if line.startswith("USER ")]
+    assert users, "Dockerfile has no USER line, so the app would run as root"
+    assert users[-1] not in {"root", "0"}
+
+
+def test_container_reports_its_health():
+    assert "HEALTHCHECK" in Path("Dockerfile").read_text()
