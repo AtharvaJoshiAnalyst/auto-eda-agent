@@ -202,7 +202,8 @@ def evaluate_llm(card: Scorecard, llm) -> dict:
         correct = a.ok and code_answer_correct(case, a.result)
         flags = review_answer(case["question"], a.result.kind, a.result.value) if a.ok else []
         answers.append({"question": case["question"], "ran": a.ok, "correct": correct, "attempts": a.attempts,
-                        "reviewer_flags": len(flags), "seconds": round(time.perf_counter() - start, 1)})
+                        "reviewer_flags": len(flags), "seconds": round(time.perf_counter() - start, 1),
+                        "code": a.code, "error": a.error})   # kept so failures can be diagnosed later
         card.check("code", f"correct: \"{case['question'][:55]}\"", correct,
                    f"ran={a.ok}, attempts={a.attempts}, reviewer flags={len(flags)}")
     metrics["code_agent"] = answers

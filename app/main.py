@@ -15,6 +15,11 @@ from core.profiler import profile_dataframe
 from core.report import DocumentSection, TableSection, build_report
 from core.router import choose_path
 
+# Uploaded files and results are kept in server memory only briefly: at most an hour,
+# and only the most recent entries (see docs/DATA_HANDLING.md)
+CACHE_SECONDS = 3600
+CACHE_ENTRIES = 20
+
 st.set_page_config(page_title="Auto-EDA Agent", page_icon="📊", layout="wide")
 st.title("📊 Auto-EDA Agent")
 st.caption("Upload a CSV, Excel, PDF or Word file and get an instant first-pass analysis.")
@@ -22,7 +27,7 @@ st.caption("Upload a CSV, Excel, PDF or Word file and get an instant first-pass 
 
 # ---------- cached helpers ----------
 
-@st.cache_data(show_spinner="Reading file...")
+@st.cache_data(show_spinner="Reading file...", ttl=CACHE_SECONDS, max_entries=CACHE_ENTRIES)
 def cached_load(name: str, data: bytes):
     return load_file(name, data)
 
@@ -36,7 +41,7 @@ def get_llm():
         return None
 
 
-@st.cache_data(show_spinner="The agent is planning the analysis...")
+@st.cache_data(show_spinner="The agent is planning the analysis...", ttl=CACHE_SECONDS, max_entries=CACHE_ENTRIES)
 def cached_plan(profile_json: str, use_ai: bool, _llm):
     # Cache key = profile + toggle. The leading underscore tells Streamlit not to hash
     # the client, so the same profile is only sent to the LLM once.
@@ -46,13 +51,13 @@ def cached_plan(profile_json: str, use_ai: bool, _llm):
     return make_plan(profile, _llm)
 
 
-@st.cache_data(show_spinner="Summarising the document...")
+@st.cache_data(show_spinner="Summarising the document...", ttl=CACHE_SECONDS, max_entries=CACHE_ENTRIES)
 def cached_summary(text: str, _llm) -> dict | None:
     result = summarise(text, _llm)
     return result.model_dump() if result else None
 
 
-@st.cache_data(show_spinner="Writing insights...")
+@st.cache_data(show_spinner="Writing insights...", ttl=CACHE_SECONDS, max_entries=CACHE_ENTRIES)
 def cached_insights(evidence_json: str, _llm) -> list[dict]:
     return [i.model_dump() for i in write_insights(json.loads(evidence_json), _llm)]
 
